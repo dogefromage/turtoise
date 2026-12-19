@@ -1,0 +1,17 @@
+PLA: {density: 1240}    # kg/m^3
+
+# First matching pattern wins.
+# mode solid: enclosed volume x density x infill
+# mode shell: surface area x thickness x density (for open surfaces)
+# mode servo: total mass from servos.yaml, spread over the mesh
+parts:
+  - {match: "VIS-servo_*", mode: servo, rgba: [0.15, 0.35, 0.75, 1]}
+  - {match: "VIS-shell*",  mode: shell, thickness: 0.002, material: PLA, rgba: [0.45, 0.38, 0.22, 1]}
+  - {match: "VIS-horn_*",  mode: solid, infill: 1.0, material: PLA, rgba: [0.95, 0.95, 0.95, 1]}
+  - {match: "VIS-rod_*",   mode: solid, infill: 1.0, material: PLA, rgba: [0.9, 0.45, 0.1, 1]}
+  - {match: "*",           mode: solid, infill: 1.0, material: PLA, rgba: [0.55, 0.62, 0.45, 1]}
+
+hidden_alpha: 0.25      # opacity of meshes that are hidden in Blender
+
+# Stand-in capsule for ROD- and SRV- bones that have no mesh.
+bare_link: {radius: 0.0015, material: PLA, rgba: [0.85, 0.2, 0.2, 1]}

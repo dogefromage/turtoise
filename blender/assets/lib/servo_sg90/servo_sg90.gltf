@@ -1,0 +1,350 @@
+{
+	"asset": {
+		"generator": "SOLIDWORKSGLTF",
+		"version" : "2.0"
+	},
+"extensionsUsed": [ "KHR_lights_punctual", "Solidworks_custom_properties"],
+	"scene" : 0,
+	"scenes": [
+		{
+			"name": "По умолчанию - <По умолчанию>_Состояние отображения 1",
+			"nodes": [
+				0, 1],
+			"extensions": {
+				"Solidworks_custom_properties": { 
+					"data": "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"				}
+			}
+
+		}
+	],
+	"nodes": [
+		{
+			"matrix": [
+				0.257881,					-0.680428,					-0.685941,					0,
+				0.647281,					-0.405411,					0.6455,					0,
+				-0.717304,					-0.610459,					0.33588,					0,
+				-0.237451,					-0.198105,					0.125751,					1
+			]
+			,"camera": 0
+			,"name": "current"		}
+,
+		{
+			"mesh": 0
+			,"name": "Servo_sg90.SLDPRT"		}
+	],
+	"cameras": [
+		{
+			"type": "orthographic",
+			"orthographic" : {
+				"xmag": 1,
+				"ymag" : 1,
+				"zfar" : 100,
+				"znear" : 0.01
+			}
+		}
+	],
+	"meshes" : [
+		{
+			"primitives" : [
+				{
+					"attributes" : {
+					"POSITION" : 1,
+					"NORMAL" : 2,
+					"TEXCOORD_0" : 3
+					},
+					"indices" : 0,
+					"mode": 4,
+					"material" : 1
+				},
+				{
+					"attributes" : {
+					"POSITION" : 5,
+					"NORMAL" : 6,
+					"TEXCOORD_0" : 7
+					},
+					"indices" : 4,
+					"mode": 4,
+					"material" : 2
+				},
+				{
+					"attributes" : {
+					"POSITION" : 9,
+					"NORMAL" : 10,
+					"TEXCOORD_0" : 11
+					},
+					"indices" : 8,
+					"mode": 4,
+					"material" : 3
+				},
+				{
+					"attributes" : {
+					"POSITION" : 13,
+					"NORMAL" : 14,
+					"TEXCOORD_0" : 15
+					},
+					"indices" : 12,
+					"mode": 4,
+					"material" : 4
+				},
+				{
+					"attributes" : {
+					"POSITION" : 17,
+					"NORMAL" : 18,
+					"TEXCOORD_0" : 19
+					},
+					"indices" : 16,
+					"mode": 4,
+					"material" : 5
+				}
+			]
+		}
+	],
+	"accessors" : [
+			{
+				"bufferView": 3
+				,"byteOffset" : 0
+				,"componentType" : 5123
+				,"count" : 108
+				,"type" : "SCALAR"
+			},
+			{
+				"bufferView": 0
+				,"byteOffset" : 0
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC3"
+				,"min" : [-7.89999962e-03, -2.49999994e-03, 2.34999992e-02]
+				,"max" : [1.17549435e-38, 2.49999994e-03, 3.15000005e-02]
+			},
+			{
+				"bufferView": 1
+				,"byteOffset" : 0
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC3"
+			},
+			{
+				"bufferView": 2
+				,"byteOffset" : 0
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC2"
+			},
+			{
+				"bufferView": 3
+				,"byteOffset" : 216
+				,"componentType" : 5123
+				,"count" : 7620
+				,"type" : "SCALAR"
+			},
+			{
+				"bufferView": 0
+				,"byteOffset" : 1296
+				,"componentType" : 5126
+				,"count" : 7620
+				,"type" : "VEC3"
+				,"min" : [-1.61499996e-02, -6.10165251e-03, 0.00000000e+00]
+				,"max" : [1.61499996e-02, 6.10165251e-03, 2.85000000e-02]
+			},
+			{
+				"bufferView": 1
+				,"byteOffset" : 1296
+				,"componentType" : 5126
+				,"count" : 7620
+				,"type" : "VEC3"
+			},
+			{
+				"bufferView": 2
+				,"byteOffset" : 864
+				,"componentType" : 5126
+				,"count" : 7620
+				,"type" : "VEC2"
+			},
+			{
+				"bufferView": 3
+				,"byteOffset" : 15456
+				,"componentType" : 5123
+				,"count" : 108
+				,"type" : "SCALAR"
+			},
+			{
+				"bufferView": 0
+				,"byteOffset" : 92736
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC3"
+				,"min" : [-1.57999992e-02, 5.60000015e-04, 3.94999981e-03]
+				,"max" : [1.17549435e-38, 1.65999995e-03, 5.04999980e-03]
+			},
+			{
+				"bufferView": 1
+				,"byteOffset" : 92736
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC3"
+			},
+			{
+				"bufferView": 2
+				,"byteOffset" : 61824
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC2"
+			},
+			{
+				"bufferView": 3
+				,"byteOffset" : 15672
+				,"componentType" : 5123
+				,"count" : 108
+				,"type" : "SCALAR"
+			},
+			{
+				"bufferView": 0
+				,"byteOffset" : 94032
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC3"
+				,"min" : [-1.57999992e-02, -5.49999997e-04, 3.94999981e-03]
+				,"max" : [1.17549435e-38, 5.49999997e-04, 5.04999980e-03]
+			},
+			{
+				"bufferView": 1
+				,"byteOffset" : 94032
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC3"
+			},
+			{
+				"bufferView": 2
+				,"byteOffset" : 62688
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC2"
+			},
+			{
+				"bufferView": 3
+				,"byteOffset" : 15888
+				,"componentType" : 5123
+				,"count" : 108
+				,"type" : "SCALAR"
+			},
+			{
+				"bufferView": 0
+				,"byteOffset" : 95328
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC3"
+				,"min" : [-1.57999992e-02, -1.65999995e-03, 3.94999981e-03]
+				,"max" : [1.17549435e-38, 1.17549435e-38, 5.04999980e-03]
+			},
+			{
+				"bufferView": 1
+				,"byteOffset" : 95328
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC3"
+			},
+			{
+				"bufferView": 2
+				,"byteOffset" : 63552
+				,"componentType" : 5126
+				,"count" : 108
+				,"type" : "VEC2"
+			}
+	],
+	"materials": [
+			{
+				"pbrMetallicRoughness": {
+					"baseColorFactor": [
+						0.498039, 0.498039, 0.498039, 1
+					]
+					,"metallicFactor": 0
+					,"roughnessFactor": 1
+				}
+			},
+			{
+				"name": "color"
+				,"pbrMetallicRoughness": {
+					"baseColorFactor": [
+						1, 1, 1, 1
+					]
+					,"metallicFactor": 0
+					,"roughnessFactor": 0.17
+				}
+			},
+			{
+				"name": "color-1"
+				,"pbrMetallicRoughness": {
+					"baseColorFactor": [
+						0.0901961, 0.392157, 1, 1
+					]
+					,"metallicFactor": 0
+					,"roughnessFactor": 0.17
+				}
+			},
+			{
+				"name": "color-3"
+				,"pbrMetallicRoughness": {
+					"baseColorFactor": [
+						0.937255, 1, 0.027451, 1
+					]
+					,"metallicFactor": 0
+					,"roughnessFactor": 0.17
+				}
+			},
+			{
+				"name": "color-4"
+				,"pbrMetallicRoughness": {
+					"baseColorFactor": [
+						1, 0.52549, 0.403922, 1
+					]
+					,"metallicFactor": 0
+					,"roughnessFactor": 0.17
+				}
+			},
+			{
+				"name": "color-2"
+				,"pbrMetallicRoughness": {
+					"baseColorFactor": [
+						0.203922, 0.203922, 0.203922, 1
+					]
+					,"metallicFactor": 0
+					,"roughnessFactor": 0.17
+				}
+			}
+	],
+	"bufferViews" : [
+			{
+				"buffer": 0
+				,"byteOffset" : 0
+				,"byteLength" : 96624
+				,"byteStride" : 12
+				,"target" : 34962
+			},
+			{
+				"buffer": 0
+				,"byteOffset" : 96624
+				,"byteLength" : 96624
+				,"byteStride" : 12
+				,"target" : 34962
+			},
+			{
+				"buffer": 0
+				,"byteOffset" : 193248
+				,"byteLength" : 64416
+				,"byteStride" : 8
+				,"target" : 34962
+			},
+			{
+				"buffer": 0
+				,"byteOffset" : 257664
+				,"byteLength" : 16104
+				,"target" : 34963
+			}
+	],
+	"buffers" : [
+			{
+				"byteLength": 273768
+				,"uri" : "Servo_sg90.SLDPRT.bin"
+			}
+	]
+}

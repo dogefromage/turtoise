@@ -1,0 +1,21 @@
+# Which servo goes where: "servo" custom property on the SRV- bone, else first match here, else default.
+default: SG90
+assign:
+  - {match: "SRV-fore_leg_*",     servo: MG92B}   # shoulders, always loaded
+  - {match: "SRV-hind_leg_hip*",  servo: MG92B}   # hip, always loaded
+
+SG90:                   # datasheet-style values at 4.8 V; kp, armature and friction are guesses
+  mass: 0.009           # kg, whole servo
+  stall_torque: 0.176   # Nm (1.8 kg cm)
+  no_load_speed: 10.5   # rad/s (0.1 s / 60 deg); joint damping = stall_torque / no_load_speed
+  kp: 3.0               # Nm/rad
+  armature: 2.0e-5      # kg m^2, reflected rotor + gears
+  frictionloss: 0.005   # Nm
+
+MG92B:                  # metal gear, nearly the same footprint; seller specs at 4.8 V, rest guessed
+  mass: 0.0138
+  stall_torque: 0.304   # Nm (3.1 kg cm)
+  no_load_speed: 8.1    # rad/s (0.13 s / 60 deg)
+  kp: 5.0
+  armature: 4.0e-5
+  frictionloss: 0.008

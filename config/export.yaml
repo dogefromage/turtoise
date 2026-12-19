@@ -1,0 +1,29 @@
+# The export reads the .blend and never modifies it.
+collection: robot       # only objects in this collection are exported
+mirror: true            # build .L from every .R item; set false once the .blend holds both sides
+root_fixed_file: true   # also write tortoise_fixed.xml (body bolted in the air, for linkage checks)
+hang_height: 0.15       # m, body height in tortoise_fixed.xml
+
+sim:
+  timestep: 0.0005
+  iterations: 100
+  tolerance: 1.0e-10
+  connect_solref: [0.002, 1]               # stiffness of the rod-end closures: [time constant s, damping ratio]
+  connect_solimp: [0.95, 0.999, 0.0001]
+  foot_friction: 0.8                       # guess
+
+# Passive joint properties, first matching pattern wins. All values are guesses until measured.
+joints:
+  - {match: "JNT-fore_leg*", stiffness: 0.03, damping: 0.001, armature: 1.0e-6}   # TPU flexure, Nm/rad
+  - {match: "ROD-*",         stiffness: 0.0,  damping: 1.0e-5, armature: 1.0e-7}
+  - {match: "*",             stiffness: 0.0,  damping: 2.0e-4, armature: 1.0e-6}
+
+# make check: drivetrain analysis of the right-hand legs (the left is a mirror image)
+check:
+  payload: 0.3              # kg added to the body: battery, electronics, head, tail, skin (guess)
+  payload_pos: [0, -0.005, 0.02]
+  heavy_payload: 0.6        # kg, pessimistic case
+  step: {fwd: 20, lift: 12} # mm, the foot moves +-fwd and 0..lift around its rest position
+  push: 0.3                 # forward/backward foot force as a fraction of the vertical force
+  clearance: 3.0            # mm, anything closer is listed
+  joint_zone: 8.0           # mm around a shared joint where two parts are allowed to be close
