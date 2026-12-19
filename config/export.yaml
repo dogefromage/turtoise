@@ -11,6 +11,8 @@ sim:
   connect_solref: [0.002, 1]               # stiffness of the rod-end closures: [time constant s, damping ratio]
   connect_solimp: [0.95, 0.999, 0.0001]
   foot_friction: 0.8                       # guess
+  contact_solref: [0.005, 1]               # floor contact stiffness: smaller = harder, keep the first value >= 2 x timestep
+  contact_solimp: [0.95, 0.99, 0.001]      # MuJoCo's softer defaults let the feet sink 3-4 mm
 
 # Passive joint properties, first matching pattern wins. All values are guesses until measured.
 joints:
@@ -18,12 +20,36 @@ joints:
   - {match: "ROD-*",         stiffness: 0.0,  damping: 1.0e-5, armature: 1.0e-7}
   - {match: "*",             stiffness: 0.0,  damping: 2.0e-4, armature: 1.0e-6}
 
+# Battery block inside the shell. Move it to trim the balance. mm from the body origin, left = the robot's left.
+# "make walk" also has sliders for it: offsets in meters from the position set here.
+battery:
+  enabled: true
+  mass: 0.060                           # kg, 2S brick of roughly 1000 mAh (guess, weigh yours)
+  size: {fwd: 60, left: 30, up: 17}     # mm
+  pos: {fwd: 0, left: 0, up: 5}         # mm, center of the block
+  slider_range: 40                      # mm, travel of the sliders each way
+
+# make motion: animation checks
+motion:
+  contact_height: 1.5       # mm, a foot lower than this counts as on the ground
+  clearance: 1.0            # mm, report parts that come closer
+  servo_speed: 0.6          # report servos above this share of their no-load speed
+  cycles: 8                 # walk cycles to simulate
+
 # make check: drivetrain analysis of the right-hand legs (the left is a mirror image)
 check:
-  payload: 0.3              # kg added to the body: battery, electronics, head, tail, skin (guess)
+  payload: 0.24             # kg added to the body besides the battery: electronics, head, tail, skin (guess)
   payload_pos: [0, -0.005, 0.02]
-  heavy_payload: 0.6        # kg, pessimistic case
+  heavy_payload: 0.54       # kg, pessimistic case
   step: {fwd: 20, lift: 12} # mm, the foot moves +-fwd and 0..lift around its rest position
   push: 0.3                 # forward/backward foot force as a fraction of the vertical force
   clearance: 3.0            # mm, anything closer is listed
   joint_zone: 8.0           # mm around a shared joint where two parts are allowed to be close
+
+# make mirror: foot volumes for the animation file, where the IK- targets can go
+volumes:
+  grid: 2.5                 # mm
+  clearance: 1.0            # mm between parts inside the "clear" volume
+  shoulder_tilt: 40         # deg, how far the 2-axis shoulder joint can bend (guess)
+  foot_share: 0.5           # "strong": one foot carries this share of the robot + payload ...
+  max_load: 0.5             # ... and pushes forward/back (check.push), every servo below this share of stall

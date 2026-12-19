@@ -1,9 +1,10 @@
 BLEND   ?= blender/turtoise_improved_front.blend
+ANIM    ?= blender/tortoise_animation.blend
 BLENDER ?= flatpak run org.blender.Blender
 PY      := .venv/bin/python
 COLLECTION := $(shell sed -n 's/^collection: *\([^ \#]*\).*/\1/p' config/export.yaml)
 
-.PHONY: export extract build check view fixed
+.PHONY: export extract build check mirror motion walk view fixed
 
 export: build            ## .blend -> generated/
 extract: | .venv
@@ -12,6 +13,15 @@ build: extract
 	$(PY) -m pipeline.build
 check:                   ## reach, clearance and servo load -> generated/drivetrain_report.md
 	$(PY) -m pipeline.drivetrain
+mirror: build            ## drivetrain .blend -> two-sided animation .blend with foot volumes
+	$(PY) -m pipeline.volumes
+	$(BLENDER) -b "$(abspath $(BLEND))" --python-exit-code 1 -P "$(CURDIR)/blender/mirror.py" -- "$(abspath $(ANIM))" "$(CURDIR)/generated/volumes.json" "$(COLLECTION)"
+motion: build            ## animation .blend -> generated/motions/*.npz + motion_report.md
+	$(BLENDER) -b "$(abspath $(ANIM))" --python-exit-code 1 -P "$(CURDIR)/blender/extract_motion.py" -- "$(CURDIR)/generated/ir/motions.json" "$(COLLECTION)"
+	$(PY) -m pipeline.motion
+CLIP    ?= walk
+walk:                    ## play an animation on the simulated robot, with battery sliders
+	$(PY) -m sim.walk $(CLIP)
 view:                    ## standing on the floor
 	$(PY) -m mujoco.viewer --mjcf=generated/tortoise.xml
 fixed:                   ## body bolted in the air, to play with the servo sliders

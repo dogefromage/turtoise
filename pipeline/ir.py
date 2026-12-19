@@ -152,7 +152,9 @@ def load(ir_dir, mirror):
         objects.append(Obj(n, kind, o["bone"], np.array(o["pos"]), np.array(o["rot"]), np.array(o["scale"]),
                            o["hidden"], o["props"], o.get("empty"), v, f))
 
-    if mirror:
+    if mirror and any(b.name.endswith(".L") for b in bones.values()):
+        print("the .blend already holds a left side, nothing mirrored by the exporter")
+    elif mirror:
         for b in [b for b in bones.values() if b.name.endswith(".R")]:
             if left(b.name) in bones:
                 warn.append(f"bone `{left(b.name)}` already exists, not mirrored (set mirror: false?)")

@@ -107,7 +107,26 @@ class Builder:
                 z.append(o.pos[2] - np.abs(o.rot[2]) @ (o.scale * o.empty["size"]))
         return min(z, default=0.0)
 
-    def build(self, fixed):
+    def battery(self, root_xml, sliders):
+        b = self.cfg.get("battery")
+        if not b or not b["enabled"]:
+            return
+        def xyz(v):  # forward is -Y, the robot's left is +X
+            return np.array([v["left"], v["fwd"], v["up"]]) * 1e-3
+        pos = xyz(b["pos"]) * [1, -1, 1]
+        e = ET.SubElement(root_xml, "body", name="battery", pos=fmt(pos - self.r.root.head))
+        if sliders:
+            lim = b["slider_range"] * 1e-3
+            kp = 2e4
+            for n, ax in (("fwd", "0 -1 0"), ("left", "1 0 0"), ("up", "0 0 1")):
+                ET.SubElement(e, "joint", name=f"battery_{n}", type="slide", axis=ax, range=fmt([-lim, lim]),
+                              damping=fmt(2 * np.sqrt(kp * b["mass"])))
+                ET.SubElement(self.act, "position", name=f"battery_{n}", joint=f"battery_{n}", kp=fmt(kp),
+                              ctrlrange=fmt([-lim, lim]))
+        ET.SubElement(e, "geom", {"class": "visual"}, name="battery", type="box", size=fmt(xyz(b["size"]) / 2),
+                      mass=fmt(b["mass"]), rgba="0.85 0.75 0.1 1")
+
+    def build(self, fixed, sliders=False):
         c = self.cfg["sim"]
         x = ET.Element("mujoco", model="tortoise_fixed" if fixed else "tortoise")
         ET.SubElement(x, "compiler", angle="radian", meshdir="meshes", autolimits="true")
@@ -118,7 +137,8 @@ class Builder:
         d = ET.SubElement(x, "default")
         ET.SubElement(ET.SubElement(d, "default", {"class": "visual"}), "geom", contype="0", conaffinity="0", group="2")
         ET.SubElement(ET.SubElement(d, "default", {"class": "robot_col"}), "geom", contype="2", conaffinity="1",
-                      group="3", rgba="0.2 0.8 0.3 0.4", friction=fmt([c["foot_friction"], 0.005, 0.0001]))
+                      group="3", rgba="0.2 0.8 0.3 0.4", friction=fmt([c["foot_friction"], 0.005, 0.0001]),
+                      priority="1", solref=fmt(c["contact_solref"]), solimp=fmt(c["contact_solimp"]))
         ET.SubElement(d, "site", size="0.0015", group="4", rgba="1 0.1 0.1 1")
         self.asset = ET.SubElement(x, "asset")
         ET.SubElement(self.asset, "texture", name="grid", type="2d", builtin="checker", rgb1="0.75 0.77 0.8",
@@ -138,9 +158,12 @@ class Builder:
                     raise ValueError(f"{b.name}: needs an IK constraint to its MCH- bone")
                 self.sites.setdefault(b.name, []).append((b.name + "_tail", b.tail))
                 self.sites.setdefault(self.r.body_of(t.name), []).append((t.name, t.head))
+            if b.kind == "EFF" and b.ik_target:  # the point that follows the IK target
+                self.sites.setdefault(self.r.body_of(b.name), []).append((b.name, b.tail))
         root = self.r.root
         z = self.cfg["hang_height"] if fixed else -self.lowest()
         self._body(wb, root, [root.head[0], root.head[1], root.head[2] + z], None if fixed else "free")
+        self.battery(wb.find("body"), sliders)
         x.append(self.eq)
         x.append(self.act)
         ET.indent(x)
@@ -260,8 +283,8 @@ class Builder:
         if self.cfg["root_fixed_file"]:
             files.append((self.out / "tortoise_fixed.xml", True))
         n = None
-        for path, fixed in files:
-            path.write_text(self.build(fixed))
+        for path, fixed in [*files, (self.out / "tortoise_walk.xml", False)]:
+            path.write_text(self.build(fixed, sliders="walk" in path.name))
             n = n or len(self.warn)
             del self.warn[n:]  # the second build would repeat the same joint warnings
         return [p for p, _ in files]

@@ -91,6 +91,11 @@ def report(builder, free, fixed, path):
     warn = builder.warn
     st = stand(free)
     rows = sweep(fixed, warn) if fixed else []
+    if fixed:
+        from .drivetrain import Model, battery_clearance
+        gap = battery_clearance(Model(fixed))
+        if gap and gap[0] < 0.5:
+            warn.append(f"battery: {'overlaps' if gap[0] < 0 else 'touches'} `{gap[1]}` ({gap[0]:.1f} mm), move it in export.yaml")
     if st["bad"]:
         warn.append("the standing simulation became unstable")
     for n, g in st["rest_gaps"].items():

@@ -81,9 +81,10 @@ class Model:
 
 
 class Leg:
-    def __init__(self, model, foot):
+    def __init__(self, model, foot, tip=None):
+        """foot: collider geom where the ground pushes; tip: site to position instead of the foot center."""
         m = self.m = model.m
-        self.model, self.d, self.foot = model, model.d, foot
+        self.model, self.d, self.foot, self.tip = model, model.d, foot, tip
         self.name = key(m.geom(foot).name).split("_")[0]  # limb: fore, hind
 
         def mine(n):
@@ -102,12 +103,19 @@ class Leg:
             self.rods.append((m.equality(e).name, b, m.body_parentid[b], s1, m.site_bodyid[s2]))
         self.axes = [0, 1, 2] if len(self.act) >= 3 else [1, 2]  # two servos cannot choose the sideways position
         self.fk(model.q0)
-        self.p0 = self.d.geom_xpos[foot].copy()
+        self.p0 = self.position().copy()
 
     def fk(self, q):
         self.d.qpos[:] = q
         mujoco.mj_kinematics(self.m, self.d)
         mujoco.mj_comPos(self.m, self.d)
+
+    def position(self):
+        return self.d.geom_xpos[self.foot] if self.tip is None else self.d.site_xpos[self.tip]
+
+    def position_at(self, q):
+        self.fk(q)
+        return self.position().copy()
 
     def jac(self):
         m, d, r, J = self.m, self.d, [], []
@@ -127,7 +135,9 @@ class Leg:
         for _ in range(15):
             self.fk(q)
             r, J, jf = self.jac()
-            e = np.concatenate([r, (self.d.geom_xpos[self.foot] - target)[self.axes]])
+            if self.tip is not None:
+                mujoco.mj_jacSite(self.m, self.d, jf, None, self.tip)
+            e = np.concatenate([r, (self.position() - target)[self.axes]])
             if np.abs(e).max() < 2e-6:
                 a = q[self.aq]
                 return q if (a > self.lim[:, 0] - 1e-6).all() and (a < self.lim[:, 1] + 1e-6).all() else None
@@ -293,6 +303,25 @@ def stand_jobs(model, folder, cfg):
             continue
         jobs += [(folder, w, cfg["payload_pos"], ctrl, label) for w in (0, cfg["payload"], cfg["heavy_payload"])]
     return jobs, skipped
+
+
+def battery_clearance(model, moving_only=False):
+    """Smallest distance in mm between the battery block and the meshes at the current pose: (mm, part)."""
+    m, d = model.m, model.d
+    b = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "battery")
+    if b < 0:
+        return None
+    center, half = d.geom_xpos[b] - d.xpos[1], m.geom_size[b]
+    best = (1e9, "")
+    for q in model.meshes:
+        if moving_only and q.body == 1:
+            continue
+        p = model.world(q, q.pts) - d.xpos[1]
+        for sx in (1, -1):  # the left side is the mirror image
+            e = np.abs(p * [sx, 1, 1] - center) - half
+            dist = np.linalg.norm(np.maximum(e, 0), axis=1) + np.minimum(e.max(1), 0)
+            best = min(best, (float(dist.min()) * 1e3, q.name))
+    return best
 
 
 def table(head, rows):
