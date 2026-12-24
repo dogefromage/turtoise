@@ -26,7 +26,7 @@ battery:
   enabled: true
   mass: 0.060                           # kg, 2S brick of roughly 1000 mAh (guess, weigh yours)
   size: {fwd: 60, left: 30, up: 17}     # mm
-  pos: {fwd: 0, left: 0, up: 5}         # mm, center of the block
+  pos: {fwd: 72, left: 0, up: 5}        # mm, center of the block; fwd set for balance, ignores collisions
   slider_range: 40                      # mm, travel of the sliders each way
 
 # make motion: animation checks

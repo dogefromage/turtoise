@@ -16,9 +16,9 @@ check:                   ## reach, clearance and servo load -> generated/drivetr
 mirror: build            ## drivetrain .blend -> two-sided animation .blend with foot volumes
 	$(PY) -m pipeline.volumes
 	$(BLENDER) -b "$(abspath $(BLEND))" --python-exit-code 1 -P "$(CURDIR)/blender/mirror.py" -- "$(abspath $(ANIM))" "$(CURDIR)/generated/volumes.json" "$(COLLECTION)"
-motion: build            ## animation .blend -> generated/motions/*.npz + motion_report.md
+motion: build            ## animation .blend -> generated/motions/*.npz + motion_report.md; FULL=1 adds clearances + sim
 	$(BLENDER) -b "$(abspath $(ANIM))" --python-exit-code 1 -P "$(CURDIR)/blender/extract_motion.py" -- "$(CURDIR)/generated/ir/motions.json" "$(COLLECTION)"
-	$(PY) -m pipeline.motion
+	$(PY) -m pipeline.motion $(if $(FULL),--full)
 CLIP    ?= walk
 walk:                    ## play an animation on the simulated robot, with battery sliders
 	$(PY) -m sim.walk $(CLIP)

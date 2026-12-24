@@ -13,7 +13,7 @@ A 3D-printed walking tortoise robot driven by hobby servos. It is modeled, rigge
 | `make export` | drivetrain `.blend` → MuJoCo models, `validation_report.md` |
 | `make check` | reach, clearance and servo load → `drivetrain_report.md` |
 | `make mirror` | drivetrain `.blend` → two-sided animation `.blend` with foot volumes; keeps existing Actions |
-| `make motion` | every Action → `motions/*.npz`, `motion_report.md` |
+| `make motion` | every Action → `motions/*.npz`, quick `motion_report.md`; `FULL=1` adds clearance checks and a simulated walk |
 | `make walk CLIP=walk` | play a clip in simulation, with battery position sliders |
 | `make view` / `make fixed` | open the model on the floor / bolted in the air |
 
