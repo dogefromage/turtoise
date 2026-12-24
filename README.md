@@ -15,16 +15,17 @@ A 3D-printed walking tortoise robot driven by hobby servos. It is modeled, rigge
 | `make mirror` | drivetrain `.blend` → two-sided animation `.blend` with foot volumes; keeps existing Actions |
 | `make motion` | every Action → `motions/*.npz`, quick `motion_report.md`; `FULL=1` adds clearance checks and a simulated walk |
 | `make walk CLIP=walk` | play a clip in simulation, with battery position sliders |
+| `make drive` | steer the walk with arrow keys / WASD, or click on the floor to walk there; hold left shift to sprint |
 | `make view` / `make fixed` | open the model on the floor / bolted in the air |
 
-`check`, `view` and `fixed` need `make export` first; `walk` needs `make motion`.
+`check`, `view` and `fixed` need `make export` first; `walk` and `drive` need `make motion`. Both take `RATE=0.3` (slow motion) and `SPEED=2` (faster steps, same physics).
 
 ## Layout
 
 - `blender/`: `.blend` files and the scripts that run inside Blender
 - `pipeline/`: model building, checks and motion export
-- `sim/`: clip playback
-- `config/`: `export.yaml` (simulation, joints, battery, checks), `servos.yaml`, `materials.yaml`
+- `sim/`: clip playback and steering
+- `config/`: `export.yaml` (simulation, joints, battery, checks, steering), `servos.yaml`, `materials.yaml`
 - `generated/`: all output, not in git, never edit by hand
 
 ## Naming

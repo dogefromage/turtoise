@@ -14,6 +14,7 @@ class Clip:
         z = np.load(path)
         self.servos, self.ctrl, self.dt = [str(s) for s in z["servos"]], z["ctrl"], float(z["dt"])
         self.period, self.speed, self.loop = len(self.ctrl) * self.dt, float(z["speed"]), bool(z["loop"])
+        self.contact = z["contact"]  # frame x foot: meant to be on the ground
         # steady motion the clip is meant for: speed (forward) and left in m/s, turn in rad/s, radius in m; + = left, inf = straight
         self.left, self.turn, self.radius = float(z["left"]), float(z["turn"]), float(z["radius"])
 

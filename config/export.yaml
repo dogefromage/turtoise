@@ -36,6 +36,15 @@ motion:
   servo_speed: 0.6          # report servos above this share of their no-load speed
   cycles: 8                 # walk cycles to simulate
 
+# make drive: steering with the keyboard or by clicking on the floor
+drive:
+  clips: {straight: walk_slow, fast: walk_fast, diagonal: walk_left_diagonal, hard: walk_left_hard}  # same step order, all but fast equally long; right turns are mirrored
+  ramp: 1.0                 # s from standing to full speed, from straight to a hard turn, and to a full sprint
+  sprint_tempo: 2.5         # left shift: the turning clips step this much faster; 2.5 = as often as walk_fast
+  full_speed_distance: 0.3  # m, slows down when the target is closer
+  min_pace: 0.4             # slowest approach, share of full speed
+  arrive: 0.03              # m, close enough to the target
+
 # make check: drivetrain analysis of the right-hand legs (the left is a mirror image)
 check:
   payload: 0.24             # kg added to the body besides the battery: electronics, head, tail, skin (guess)
